@@ -678,7 +678,15 @@ function lunky_update(m)
         play_sound(SOUND_GENERAL_SWISH_WATER, m.marioObj.header.gfx.cameraToObject)
         set_mario_action(m, ACT_DIVE, 0)
     end
-
+    if m.action == ACT_GROUND_POUND and m.input & INPUT_A_PRESSED ~= 0 then
+        m.vel.y = 60
+        --m.faceAngle.y = m.intendedYaw
+        play_sound(SOUND_GENERAL_SWISH_WATER, m.marioObj.header.gfx.cameraToObject)
+        play_character_sound(m, CHAR_SOUND_YAHOO_WAHA_YIPPEE)
+        m.particleFlags = m.particleFlags | PARTICLE_HORIZONTAL_STAR
+        m.particleFlags = m.particleFlags | PARTICLE_MIST_CIRCLE
+        set_mario_action(m, ACT_TWIRLING, 0)
+    end
 end
 
 function lunky_on_set_action(m)
