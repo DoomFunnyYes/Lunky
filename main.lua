@@ -377,11 +377,6 @@ function lunky_before_set_action(m, inc, arg) --m is the mariostate input, inc i
     if ((inc == ACT_PUNCHING and arg ~= 9) or (inc == ACT_MOVE_PUNCHING)) and (e.fireform ~= 0) then
       return set_mario_action(m, ACT_LUNKY_PROJECTILE_SHOOT, 0)
     end
-    if (inc == ACT_FORWARD_ROLLOUT) and m.input & INPUT_B_PRESSED ~= 0 then
-      m.vel.y = 30
-      m.forwardVel = 30
-      return ACT_DIVE
-    end
 end
 
 hook_event(HOOK_ON_MODS_LOADED, on_character_select_load)
