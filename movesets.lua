@@ -621,7 +621,7 @@ function lunky_update(m)
     if m.hurtCounter > 0 and e.fireform ~= 0 then
         e.fireform = 0
         hurtTimer = hurtTimer + 1
-        m.health = m.health + (512 * 1)
+        m.health = m.health + (256)
     end
 	
 
@@ -730,7 +730,7 @@ function geo_switch_lunkySmall(node)
 	end
 end
 
-function no_swimming(m)
+--[[function no_swimming(m)
 
     if _G.charSelect.character_get_current_number() == CT_LUNKY then
         return false
@@ -738,4 +738,4 @@ function no_swimming(m)
 
 end
 
-hook_event(HOOK_ALLOW_FORCE_WATER_ACTION, no_swimming)
+hook_event(HOOK_ALLOW_FORCE_WATER_ACTION, no_swimming)]]
